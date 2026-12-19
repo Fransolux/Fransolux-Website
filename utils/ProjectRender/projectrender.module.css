@@ -1,33 +1,38 @@
+/* =========================================================
+   Página de un proyecto: encabezado + bento de imágenes
+   ========================================================= */
+
 .container {
   width: 100%;
   max-width: 1920px;
-  height: auto;
 }
+
+/* ---------- Encabezado ---------- */
 
 .header {
   width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 32px;
-  padding: 64px 16px;
+  gap: var(--space-xl);
+  padding: var(--section-space) var(--gutter);
 }
 
 .headerContent {
   width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: var(--space-md);
 }
 
 .headerContent > h1 {
-  font-size: 32px;
+  font-size: var(--title);
   font-weight: 800;
   color: var(--black);
   line-height: 120%;
 }
 
 .headerContent > p {
-  font-size: 16px;
+  font-size: var(--text);
   font-weight: 400;
   color: var(--black);
   line-height: 150%;
@@ -37,374 +42,83 @@
   width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: var(--space-md);
 }
 
 .info > p {
-  font-size: 12px;
+  font-size: max(var(--mini), 14px);
   font-weight: 400;
   color: var(--black);
   line-height: 120%;
 }
 
-.fullImage,
-.explanation,
-.quote {
-  width: 100%;
-  max-width: 1920px;
-  padding: 0 16px 64px 16px;
-}
-
-.fullImage > div,
-.bentoTop > div,
-.bento > div:last-child,
-.sideBySide > div,
-.gallery > div {
-  border-radius: 2px;
-  box-shadow: 0 4px 12px 0 #00000042;
-  overflow: hidden;
-}
-
-.explanation > p {
-  font-size: 16px;
-  font-weight: 400;
-  color: var(--black);
-  line-height: 150%;
-}
-
-.quote {
-  width: 100%;
-  display: flex;
-  justify-content: center;
-}
-
-.quote > p {
-  font-size: 20px;
-  font-weight: 400;
-  color: var(--black);
-  line-height: 150%;
-  text-align: center;
-}
-
-.bento,
-.sideBySide,
-.gallery {
-  width: 100%;
-  max-width: 1920px;
-  padding: 0 16px 64px 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.bentoTop {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-@media screen and (min-width: 400px) {
-  .header {
-    padding: 64px 32px;
-  }
-
-  .bento,
-  .sideBySide,
-  .gallery,
-  .fullImage,
-  .explanation,
-  .quote {
-    padding: 0 32px 64px 32px;
-  }
-}
-
 @media screen and (min-width: 768px) {
-  .header {
-    padding: 80px 32px;
-    gap: 64px;
-  }
-
-  .bento,
-  .sideBySide,
-  .gallery,
-  .fullImage,
-  .explanation,
-  .quote {
-    padding: 0 32px 80px 32px;
-  }
-
   .headerContent > p {
     max-width: 450px;
   }
 
   .info {
     flex-direction: row;
-    gap: 32px;
-  }
-
-  .explanation > p {
-    max-width: 700px;
-  }
-
-  .quote > p {
-    max-width: 650px;
-  }
-
-  .bentoTop,
-  .sideBySide,
-  .gallery {
-    flex-direction: row;
-    flex-direction: row;
-  }
-}
-
-@media screen and (min-width: 1280px) {
-  .header {
-    padding: 80px 64px;
-  }
-
-  .bento,
-  .sideBySide,
-  .gallery,
-  .fullImage,
-  .explanation,
-  .quote {
-    padding: 0 64px 80px 64px;
   }
 }
 
 @media screen and (min-width: 1536px) {
-  .headerContent > h1 {
-    font-size: 36px;
-  }
-
-  .headerContent > p,
-  .explanation > p {
-    font-size: 20px;
-  }
-
-  .info p {
-    font-size: 16px;
-  }
-
   .headerContent > p {
     max-width: 650px;
   }
-  .explanation > p {
-    max-width: 800px;
-  }
-
-  .quote > p {
-    font-size: 28px;
-    max-width: 850px;
-  }
 }
 
-/* ---------- ShowProcess y Grid ---------- */
+/* ---------- Bento ---------- */
 
-.showProcess,
-.postGrid {
+/*
+  Cada imagen se coloca en una fila con las demás. Todas las de una fila
+  tienen el mismo alto: su ancho es proporcional a su ratio.
+  Desde bentoLayout.js llegan, por imagen y breakpoint:
+    --X-share: qué parte del ancho útil de la fila ocupa (0 a 1)
+    --X-n:     cuántas imágenes hay en esa fila (para descontar los gaps)
+  y --ratio (ancho / alto). El navegador salta de fila solo, porque la
+  siguiente imagen ya no entra en lo que sobra.
+*/
+.bento {
   width: 100%;
   max-width: 1920px;
-  padding: 0 16px 64px 16px;
+  padding: 0 var(--gutter) var(--section-space);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
 }
 
-.showProcess > div,
-.postGrid > div {
+.tile {
+  flex-grow: 0;
+  flex-shrink: 0;
+  /* el 0.1px evita que el redondeo mande la última imagen a otra fila */
+  flex-basis: calc(
+    (100% - (var(--s-n) - 1) * var(--space-md)) * var(--s-share) - 0.1px
+  );
+  min-width: 0;
+  aspect-ratio: var(--ratio);
   border-radius: 2px;
   box-shadow: 0 4px 12px 0 #00000042;
   overflow: hidden;
 }
 
-.showProcess {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.showProcess > div {
-  flex: 1;
-  min-width: 0;
-}
-
-.postGrid {
-  display: grid;
-  grid-template-columns: repeat(1, minmax(0, 1fr));
-  gap: 16px;
-  align-items: start;
-}
-
-@media screen and (min-width: 400px) {
-  .showProcess,
-  .postGrid {
-    padding: 0 32px 64px 32px;
-  }
-}
-
-@media screen and (min-width: 550px) {
-  .postGrid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media screen and (min-width: 768px) {
-  .showProcess {
-    padding: 0 32px 80px 32px;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .showProcess {
-    flex-direction: row;
-    align-items: center;
-  }
-
-  .postGrid {
-    gap: 16px;
-  }
-}
-
-@media screen and (min-width: 1024px) {
-  .postGrid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .showProcess {
-    justify-content: center;
-    gap: 32px;
-  }
-
-  .showProcess > .processItem {
-    max-width: calc(90vh * var(--ratio));
-    max-width: calc(90dvh * var(--ratio));
-  }
-}
-
-@media screen and (min-width: 1280px) {
-  .showProcess,
-  .postGrid {
-    padding: 0 64px 80px 64px;
-  }
-}
-
-/* ---------- SlideShow ---------- */
-
-.slideShow {
-  width: 100%;
-  max-width: 1920px;
-  padding: 0 16px 64px 16px;
-}
-
-.slideTrack {
-  --slide-height: min(40dvh, 560px);
-  display: flex;
-  gap: 4px;
-  overflow-x: auto;
-  padding-block: 8px 16px;
-  scroll-behavior: auto;
-  scrollbar-width: none;
-}
-
-.slideTrack::-webkit-scrollbar {
-  display: none;
-}
-
-.slide {
-  flex: 0 0 auto;
-  height: var(--slide-height);
-}
-
-.slide > div {
+.tile > div {
   width: 100%;
   height: 100%;
-  border-radius: 2px;
-  box-shadow: 0 4px 12px 0 #00000042;
-  overflow: hidden;
-}
-
-@media screen and (min-width: 400px) {
-  .slideShow {
-    padding-inline: 32px;
-  }
 }
 
 @media screen and (min-width: 768px) {
-  .slideShow {
-    padding-bottom: 80px;
-  }
-
-  .slideTrack {
-    --slide-height: min(72dvh, 560px);
-  }
-}
-
-@media screen and (min-width: 1280px) {
-  .slideShow {
-    padding-inline: 64px;
-  }
-}
-
-/* ---------- ShowProcess: caja con fondo ---------- */
-
-.processBand {
-  --band-pad: 16px;
-  width: 100%;
-  max-width: 1920px;
-  padding: 0 16px 64px 16px;
-}
-
-.processBand > .showProcess {
-  width: 100%;
-  margin-inline: auto;
-  padding: var(--band-pad);
-  gap: var(--band-pad);
-  background: var(--gray);
-  border-radius: 2px;
-}
-
-.processBand > .showProcess > .processItem {
-  max-width: none;
-  flex: 1;
-  min-width: 0;
-}
-
-@media screen and (min-width: 400px) {
-  .processBand {
-    --band-pad: 24px;
-    padding: 0 32px 64px 32px;
-  }
-}
-
-@media screen and (min-width: 768px) {
-  .processBand {
-    --band-pad: 32px;
-    padding: 0 32px 80px 32px;
-  }
-
-  .processBand > .showProcess {
-    flex-direction: row;
-    align-items: center;
+  .tile {
+    flex-basis: calc(
+      (100% - (var(--m-n) - 1) * var(--space-md)) * var(--m-share) - 0.1px
+    );
   }
 }
 
 @media screen and (min-width: 1024px) {
-  .processBand {
-    --band-pad: 48px;
-  }
-
-  .processBand > .showProcess {
-    width: fit-content;
-    max-width: 100%;
-    justify-content: center;
-  }
-
-  .processBand > .showProcess > .processItem {
-    flex: 0 1 calc(75dvh * var(--ratio));
-  }
-}
-
-@media screen and (min-width: 1280px) {
-  .processBand {
-    padding: 0 64px 80px 64px;
+  .tile {
+    flex-basis: calc(
+      (100% - (var(--l-n) - 1) * var(--space-md)) * var(--l-share) - 0.1px
+    );
   }
 }

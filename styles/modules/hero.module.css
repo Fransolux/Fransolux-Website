@@ -1,217 +1,27 @@
+/* ---------- Hero (muro de imágenes) ---------- */
+
 .container {
+  position: relative;
+  z-index: 0; /* crea su propio contexto de apilado */
   width: 100%;
-  height: auto;
-  padding: 80px 16px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  height: 100vh; /* respaldo para navegadores sin svh */
+  height: 100svh;
+  min-height: 460px;
+  overflow: clip;
+  background-color: var(--black);
 }
 
-.content {
+.gallery {
   width: 100%;
-  display: flex;
-  flex-direction: column;
-  gap: 32px;
-  align-items: center;
+  height: 100%;
 }
 
-.text {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.text > h1 {
-  font-size: 32px;
-  color: var(--black);
-  line-height: 120%;
-  font-weight: 900;
-  max-width: 267px;
-}
-
-.text > h1 > span {
-  color: var(--primary);
-}
-
-.mobileText,
-.desktopText {
-  font-size: 16px;
-  color: var(--black);
-  line-height: 150%;
-  font-weight: 400;
-}
-
-.mobileText {
-  max-width: 290px;
-}
-
-.desktopText {
-  display: none;
-}
-
-.buttons {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 24px;
-}
-
-.buttons > button {
-  display: none;
-}
-
-.buttons > button:first-child {
-  display: block;
-}
-
-@media screen and (min-width: 350px) {
-  .text > h1 {
-    font-size: 36px;
-  }
-}
-
-@media screen and (min-width: 400px) {
-  .container {
-    padding: 80px 32px;
-  }
-}
-
-@media screen and (min-width: 430px) {
-  .text > h1 {
-    font-size: 40px;
-    max-width: 300px;
-  }
-
-  .mobileText {
-    max-width: 305px;
-  }
-}
-
-@media screen and (min-width: 450px) {
-  .text > h1 {
-    font-size: 44px;
-    max-width: 350px;
-  }
-
-  .mobileText {
-    max-width: 310px;
-  }
-}
-
-@media screen and (min-width: 550px) {
-  .buttons {
-    flex-direction: row;
-  }
-}
-
-@media screen and (min-width: 768px) {
-  .container {
-    padding: 80px 32px;
-  }
-
-  .content {
-    gap: 64px;
-  }
-
-  .text > h1 {
-    font-size: 64px;
-    max-width: 500px;
-  }
-
-  .mobileText {
-    display: none;
-  }
-
-  .desktopText {
-    display: block;
-    max-width: 450px;
-  }
-
-  .buttons {
-    gap: 32px;
-  }
-}
-
-@media screen and (min-width: 875px) {
-  .container {
-    padding: 0 32px;
-    height: 568px;
-  }
-
-  .content {
-    width: auto;
-  }
-
-  .text {
-    align-items: center;
-  }
-
-  .text > h1 {
-    font-size: 72px;
-    max-width: 600px;
-    text-align: center;
-  }
-
-  .desktopText {
-    text-align: center;
-    max-width: 450px;
-  }
-
-  .buttons {
-    gap: 64px;
-    justify-content: center;
-  }
-}
-
-@media screen and (min-width: 1024px) {
-  .buttons > button:first-child {
-    display: none;
-  }
-
-  .buttons > button {
-    display: block;
-  }
-}
-
-@media screen and (min-width: 1280px) {
-  .container {
-    height: calc(100vh - 88px);
-    padding: 0 64px;
-  }
-
-  .text {
-    gap: 24px;
-  }
-
-  .content {
-    gap: 80px;
-  }
-}
-
-@media screen and (min-width: 1536px) {
-  .container {
-    height: calc(100vh - 93px);
-  }
-
-  .text > h1 {
-    font-size: 80px;
-    max-width: 650px;
-  }
-
-  .desktopText {
-    font-size: 20px;
-    max-width: 550px;
-  }
-
-  .buttons button {
-    font-size: 20px;
-  }
-}
-
-@media screen and (min-width: 1920px) {
-  .container {
-    height: 780px;
-  }
+/* Título visible solo para lectores de pantalla y buscadores */
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }

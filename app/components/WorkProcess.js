@@ -1,7 +1,6 @@
-import React from "react";
 import styles from "@/styles/modules/workprocess.module.css";
 
-const ProcessList = [
+const PROCESS = [
   {
     number: "01",
     title: "Entender",
@@ -29,8 +28,8 @@ function WorkProcess() {
     <section className={styles.container}>
       <h5>Proceso de trabajo</h5>
       <div className={styles.list}>
-        {ProcessList.map((item, index) => (
-          <div key={index} className={styles.item}>
+        {PROCESS.map((item) => (
+          <div key={item.number} className={styles.item}>
             <span className={styles.itemIcon}>{item.number}</span>
             <div className={styles.itemContent}>
               <span>{item.title}</span>

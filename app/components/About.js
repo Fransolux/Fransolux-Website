@@ -1,12 +1,11 @@
-import React from "react";
-import styles from "@/styles/modules/about.module.css";
 import Image from "next/image";
+import styles from "@/styles/modules/about.module.css";
 
 function About() {
   return (
     <section className={styles.container} id="sobre-mi">
       <div className={styles.content}>
-        <h4>Sobre mi</h4>
+        <h2>Sobre mí</h2>
         <div>
           <p>
             Soy Franco Espinosa y, bajo el nombre de Fransolux, llevo más de dos
@@ -28,12 +27,7 @@ function About() {
           </p>
         </div>
       </div>
-      <Image
-        src="/comilla-icono.svg"
-        alt="Icono decorativo"
-        width={124}
-        height={124}
-      />
+      <Image src="/comilla-icono.svg" alt="" width={124} height={124} />
     </section>
   );
 }

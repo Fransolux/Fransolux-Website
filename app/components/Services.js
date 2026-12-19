@@ -1,53 +1,36 @@
-import React from "react";
 import styles from "@/styles/modules/services.module.css";
 import Image from "next/image";
 
-const ServicesList = [
+const SERVICES = [
   {
     icon: "/sitiosweb-icono.svg",
-    alt: "Icono sitio web",
     title: "Sitios web",
-    text: "Diseño y desarrollo de sitios web para para marcas, empresas y particulares.",
-    tags: [
-      { tag: "Diseño" },
-      { tag: "UX/UI" },
-      { tag: "Desarrollo" },
-      { tag: "Responsive" },
-    ],
+    text: "Diseño y desarrollo de sitios web para marcas, empresas y particulares.",
+    tags: ["Diseño", "UX/UI", "Desarrollo", "Responsive"],
   },
   {
     icon: "/identidadvisual-icono.svg",
-    alt: "Icono identidad visual",
     title: "Identidad visual",
     text: "Sistemas visuales para proyectos que necesitan construir o reforzar su identidad.",
-    tags: [
-      { tag: "Identidad" },
-      { tag: "Dirección visual" },
-      { tag: "Logotipos" },
-    ],
+    tags: ["Identidad", "Dirección visual", "Logotipos"],
   },
   {
     icon: "/diseñografico-icono.svg",
-    alt: "Icono diseño gráfico",
     title: "Diseño gráfico",
     text: "Piezas gráficas para comunicar una marca de manera consistente.",
-    tags: [
-      { tag: "Papelería" },
-      { tag: "Redes sociales" },
-      { tag: "Material impreso" },
-    ],
+    tags: ["Papelería", "Redes sociales", "Material impreso"],
   },
 ];
 
 function Services() {
   return (
     <section className={styles.container} id="servicios">
-      <h3>Mis servicios</h3>
+      <h2>Mis servicios</h2>
       <div className={styles.cards}>
-        {ServicesList.map((item, index) => (
-          <div key={index} className={styles.card}>
+        {SERVICES.map((item) => (
+          <div key={item.title} className={styles.card}>
             <div className={styles.cardIcon}>
-              <Image src={item.icon} alt={item.alt} width={48} height={48} />
+              <Image src={item.icon} alt="" width={48} height={48} />
             </div>
             <div className={styles.cardContent}>
               <div className={styles.cardText}>
@@ -55,8 +38,8 @@ function Services() {
                 <p>{item.text}</p>
               </div>
               <div className={styles.cardTags}>
-                {item.tags.map((obj, i) => (
-                  <span key={i}>{obj.tag}</span>
+                {item.tags.map((tag) => (
+                  <span key={tag}>{tag}</span>
                 ))}
               </div>
             </div>

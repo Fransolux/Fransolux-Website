@@ -1,63 +1,40 @@
-"use client";
-
-import React from "react";
-import { useState } from "react";
 import styles from "@/styles/modules/hero.module.css";
-import ContactPopUp from "@/utils/ContactPopUp/ContactPopUp";
-import Link from "next/link";
+import HeroWall from "@/utils/HeroWall/HeroWall";
 
-import { scrollToSection } from "@/utils/Helpers";
+/**
+ * Imágenes del muro, en /public/hero-wall/ (.webp).
+ * La primera letra del nombre indica el formato (C, V o H) y se usa
+ * para que no queden dos del mismo tipo seguidas.
+ */
+const WORKS = [
+  "C-01",
+  "V-01",
+  "H-01",
+  "V-02",
+  "H-02",
+  "C-02",
+  "H-03",
+  "C-03",
+  "V-03",
+  "C-04",
+  "H-04",
+  "V-04",
+  "H-05",
+  "C-05",
+  "V-05",
+].map((name) => ({ src: `/hero-wall/${name}.webp` }));
 
 function Hero() {
-  const [popupOpen, setPopupOpen] = useState(false);
-
-  const scrollFunction = (param) => {
-    scrollToSection(param);
-  };
-
   return (
-    <>
-      <section className={styles.container} id="inicio">
-        <div className={styles.content}>
-          <div className={styles.text}>
-            <h1>DISEÑOS PARA TU NEGOCIO</h1>
-            <p className={styles.mobileText}>
-              Identidad visual, branding y piezas gráficas pensadas para
-              comunicar lo que hace única a tu marca.
-            </p>
-            <p className={styles.desktopText}>
-              Identidad visual, branding y piezas gráficas pensadas para
-              comunicar lo que hace única a tu marca.
-            </p>
-          </div>
-          <div className={styles.buttons}>
-            <button
-              rel="noopener noreferrer"
-              className="primary-cta"
-              onClick={() => scrollFunction("footer")}
-            >
-              Trabajemos juntos
-            </button>
-            <button
-              className="primary-cta"
-              type="button"
-              onClick={() => setPopupOpen(true)}
-            >
-              Trabajemos juntos
-            </button>
-            <Link
-              href="/proyectos"
-              rel="noopener noreferrer"
-              className="secondary-cta"
-            >
-              Explora mi trabajo
-            </Link>
-          </div>
-        </div>
-      </section>
+    <section className={styles.container} id="inicio">
+      <h1 className={styles.srOnly}>
+        Fransolux: diseño gráfico y desarrollo web para tu negocio
+      </h1>
 
-      <ContactPopUp isOpen={popupOpen} onClose={() => setPopupOpen(false)} />
-    </>
+      <div className={styles.gallery}>
+        <HeroWall items={WORKS} />
+      </div>
+    </section>
   );
 }
 

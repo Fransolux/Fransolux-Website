@@ -1,3 +1,5 @@
+/* ---------- Popup de contacto ---------- */
+
 .overlay {
   position: fixed;
   inset: 0;
@@ -18,19 +20,19 @@
 .close {
   background-color: var(--primary);
   position: absolute;
-  top: 32px;
-  right: 32px;
+  top: var(--space-xl);
+  right: var(--space-xl);
   z-index: 2;
   border: none;
   border-radius: 2px;
   cursor: pointer;
-  padding: 12px;
+  padding: var(--button-y);
 }
 
 .content {
   width: max-content;
   height: max-content;
-  padding: 32px;
+  padding: var(--space-xl);
   overflow-y: auto;
   background-color: var(--white);
   position: absolute;
@@ -38,11 +40,14 @@
   left: 50%;
   transform: translate(-50%, -50%);
   border-radius: 2px;
-  min-width: 550px;
+  /* Nunca más grande que la pantalla: si no entra, hace scroll adentro */
+  min-width: min(550px, calc(100vw - 2 * var(--gutter)));
+  max-width: calc(100vw - 2 * var(--gutter));
+  max-height: calc(100dvh - 2 * var(--space-md));
 }
 
 .content > span {
-  font-size: 32px;
+  font-size: var(--title);
   line-height: 120%;
   color: var(--black);
   font-weight: 700;
@@ -52,13 +57,13 @@
   width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  margin-top: 32px;
-  margin-bottom: 64px;
+  gap: var(--space-sm);
+  margin-top: var(--space-xl);
+  margin-bottom: var(--space-3xl);
 }
 
 .contact > li {
-  font-size: 16px;
+  font-size: var(--text);
   font-weight: 400;
   color: var(--black);
   max-width: 70%;
@@ -69,42 +74,28 @@
   font-weight: 600;
 }
 
+.contact > li > a {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 .buttons {
   display: flex;
   flex-direction: row;
-  gap: 32px;
+  gap: var(--space-xl);
 }
 
 .buttons > a {
   background-color: var(--primary);
   color: var(--white);
-  padding: 8px 16px;
+  padding: var(--space-sm) var(--space-md);
   border-radius: 2px;
-  font-size: 16px;
-}
-
-@media screen and (min-width: 1280px) {
-  .close {
-    top: 32px;
-    right: 32px;
-  }
+  font-size: var(--text);
 }
 
 @media screen and (min-width: 1536px) {
   .content {
-    min-width: 625px;
-  }
-
-  .content > span {
-    font-size: 36px;
-  }
-
-  .contact > li {
-    font-size: 20px;
-  }
-
-  .buttons > a {
-    padding: 12px 24px;
-    font-size: 20px;
+    min-width: min(625px, calc(100vw - 2 * var(--gutter)));
   }
 }

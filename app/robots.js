@@ -1,3 +1,4 @@
+// Genera /robots.txt
 export default function robots() {
   return {
     rules: {

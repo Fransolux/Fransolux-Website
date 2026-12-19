@@ -1,11 +1,13 @@
+/* ---------- Logo: isotipo en mobile, completo desde tablet ---------- */
+
 .variants {
   width: max-content;
-  height: auto;
 }
 
 .mobileLogo {
   width: 32px;
   height: 32px;
+  display: block;
 }
 
 .mobileLogo > svg {
@@ -24,11 +26,11 @@
 
   .desktopLogo {
     display: block;
-    height: 36px;
+    height: 32px;
   }
 
   .desktopLogo > svg {
-    height: 36px;
+    height: 32px;
     width: auto;
   }
 }

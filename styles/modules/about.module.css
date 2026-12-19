@@ -1,11 +1,12 @@
+/* ---------- Sobre mí ---------- */
+
 .container {
   width: 100%;
   max-width: 1920px;
-  height: auto;
-  padding: 32px 16px;
+  padding: var(--section-space) var(--gutter);
   display: flex;
   flex-direction: column;
-  gap: 64px;
+  gap: var(--space-3xl);
   background-color: var(--black);
 }
 
@@ -13,11 +14,11 @@
   width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: var(--space-md);
 }
 
-.content > h4 {
-  font-size: 24px;
+.content > h2 {
+  font-size: var(--title);
   font-weight: 700;
   color: var(--white);
   line-height: 120%;
@@ -27,37 +28,28 @@
   width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--space-sm);
 }
 
 .content > div > p {
   width: 100%;
-  font-size: 16px;
+  font-size: var(--text);
   color: var(--white);
   line-height: 150%;
   font-weight: 400;
 }
 
+/* Comillas decorativas */
 .container > img {
   margin: 0 auto;
   opacity: 0.15;
 }
 
-@media screen and (min-width: 400px) {
-  .container {
-    padding: 32px 32px 64px 32px;
-  }
-}
-
-@media screen and (min-width: 500px) {
-  .content > h4 {
-    font-size: 32px;
-  }
-}
-
+/* A partir de acá, texto e imagen van lado a lado.
+   El padding derecho es mayor para acomodar la imagen. */
 @media screen and (min-width: 1024px) {
   .container {
-    padding: 80px 80px 80px 32px;
+    padding-right: 80px;
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
@@ -76,7 +68,7 @@
 
 @media screen and (min-width: 1280px) {
   .container {
-    padding: 80px 160px 80px 64px;
+    padding-right: 160px;
     gap: 128px;
   }
 
@@ -94,24 +86,16 @@
   .content {
     max-width: 788px;
   }
-
-  .content > h4 {
-    font-size: 36px;
-  }
-
-  .content > div > p {
-    font-size: 20px;
-  }
 }
 
 @media screen and (min-width: 1920px) {
   .container {
-    padding: 80px 412px 80px 64px;
+    padding-right: 412px;
   }
 }
 
 @media screen and (min-width: 1921px) {
   .container {
-    border-radius: 32px;
+    border-radius: 4px;
   }
 }

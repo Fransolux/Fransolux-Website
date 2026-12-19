@@ -4,6 +4,10 @@ import { imageSize } from "image-size";
 
 const EXTENSIONS = [".png", ".jpg", ".jpeg", ".webp", ".gif"];
 
+/**
+ * Lee las imágenes de una carpeta de /public, ordenadas por nombre,
+ * con sus medidas reales. Se ejecuta solo en el servidor.
+ */
 export function folderImages(folder, { alt = "Imagen" } = {}) {
   const dir = path.join(process.cwd(), "public", folder);
 

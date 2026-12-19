@@ -1,36 +1,25 @@
-import ImageWithLoader from "@/utils/CustomImage/CustomImage";
-import FeaturedWork from "./components/FeaturedWork";
-import Hero from "./components/Hero";
-import Navbar from "./components/Navbar";
-import Services from "./components/Services";
 import About from "./components/About";
-import WorkProcess from "./components/WorkProcess";
 import CTA from "./components/CTA";
+import FeaturedWork from "./components/FeaturedWork";
 import Footer from "./components/Footer";
-import ContactPopUp from "@/utils/ContactPopUp/ContactPopUp";
+import Hero from "./components/Hero";
+import Intro from "./components/Intro";
+import Services from "./components/Services";
 
+/** Página de inicio: el orden de los componentes es el orden en pantalla. */
 export default function Home() {
   return (
-    <main>
-      <ContactPopUp />
-      <Navbar />
-      <Hero />
-      <FeaturedWork />
-      <Services />
-      <About />
-      <WorkProcess />
-      <CTA />
+    <>
+      <main id="contenido" tabIndex={-1}>
+        <Hero />
+        <Intro />
+        <FeaturedWork />
+        <Services />
+        <About />
+        <CTA />
+      </main>
+      {/* El footer va fuera de <main> para que sea su propio landmark */}
       <Footer />
-      {/*
-  <div style={{ width: "100%", height: "auto", padding: "80px 64px" }}>
-    <ImageWithLoader
-      src="/projects/grupo-esbego/Esbego-01.jpg"
-      alt="grupo"
-      width={1200}
-      height={800}
-    />
-  </div>
-  */}
-    </main>
+    </>
   );
 }

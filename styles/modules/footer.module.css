@@ -1,80 +1,88 @@
+/* ---------- Footer ---------- */
+
 .container {
   width: 100%;
   max-width: 1920px;
-  height: auto;
-  padding: 64px 16px;
+  padding: var(--section-space) var(--gutter);
   display: flex;
   flex-direction: column;
-  gap: 64px;
+  gap: var(--space-3xl);
   background-color: var(--black);
 }
 
+/* Logo y navegación */
 .top {
   width: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 64px;
-}
-
-.top > a > img {
-  height: 16px;
-  width: auto;
-  filter: invert(1);
+  gap: var(--space-3xl);
 }
 
 .links {
   display: flex;
   flex-direction: column;
-  gap: 16px;
   align-items: center;
+  gap: var(--space-md);
 }
 
-.links > li > button,
+.links > li:not(.contactLink) > button,
 .links > li > a {
-  font-size: 16px;
+  font-size: var(--text);
   color: var(--white);
   font-weight: 400;
   line-height: 120%;
   background: none;
   border: none;
-  padding: 0;
-  margin: 0;
 }
 
+/* Zona de toque de 44px en celular y tablet (los links miden ~19px de alto) */
+@media screen and (max-width: 1023px), (pointer: coarse) {
+  .links {
+    gap: 0;
+  }
+
+  .links > li:not(.contactLink) > button,
+  .links > li > a,
+  .contact > a {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .contact {
+    gap: 0;
+  }
+}
+
+/* "Contactame" solo se muestra en pantallas grandes */
+.contactLink > button {
+  display: none;
+}
+
+/* Redes, mail y copyright */
 .bottom {
   width: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 64px;
+  gap: var(--space-3xl);
 }
 
 .contact {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 16px;
+  gap: var(--space-md);
 }
 
 .contact > p,
 .contact > a,
 .bottom > span {
-  font-size: 16px;
+  font-size: var(--text);
   color: var(--white);
   font-weight: 400;
   line-height: 120%;
-  text-decoration: none;
-}
-
-.contactLink > span {
-  display: none;
-}
-
-@media screen and (min-width: 400px) {
-  .container {
-    padding: 64px 32px 32px 32px;
-  }
 }
 
 @media screen and (min-width: 768px) {
@@ -85,7 +93,7 @@
 
   .links {
     flex-direction: row;
-    gap: 48px;
+    gap: var(--space-2xl);
   }
 
   .bottom {
@@ -97,48 +105,20 @@
   .contact {
     align-items: flex-start;
   }
-
-  .top > a > img {
-    height: 20px;
-  }
 }
 
 @media screen and (min-width: 1024px) {
   .links {
-    gap: 80px;
+    gap: var(--space-3xl);
   }
 
-  .contactLink > a {
-    display: none;
-  }
-
-  .contactLink > span {
+  .contactLink > button {
     display: block;
-  }
-}
-
-@media screen and (min-width: 1280px) {
-  .container {
-    padding: 80px 64px 64px 64px;
-  }
-}
-
-@media screen and (min-width: 1536px) {
-  .top > a > img {
-    height: 24px;
-  }
-
-  .contact > p,
-  .contact > a,
-  .bottom > span,
-  .links > li > button,
-  .links > li > a {
-    font-size: 20px;
   }
 }
 
 @media screen and (min-width: 1921px) {
   .container {
-    border-radius: 32px 32px 0 0;
+    border-radius: 4px 4px 0 0;
   }
 }

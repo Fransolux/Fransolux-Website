@@ -1,3 +1,5 @@
+/* ---------- Imagen con indicador de carga ---------- */
+
 .container {
   position: relative;
   width: 100%;
@@ -13,7 +15,6 @@
 }
 
 .fillContainer {
-  width: 100%;
   height: 100%;
 }
 
@@ -25,6 +26,7 @@
   opacity: 1;
 }
 
+/* Tres puntos animados mientras carga */
 .loader {
   position: absolute;
   top: 50%;
@@ -38,11 +40,11 @@
     var(--_g) 50% 50%,
     var(--_g) 100% 50%;
   background-size: calc(100% / 3) 100%;
-  animation: l7 1s infinite linear;
+  animation: dots 1s infinite linear;
   z-index: 1;
 }
 
-@keyframes l7 {
+@keyframes dots {
   33% {
     background-size:
       calc(100% / 3) 0%,

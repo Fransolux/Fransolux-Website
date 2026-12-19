@@ -1,116 +1,147 @@
+/* ---------- Llamado a la acción ---------- */
+
+/* Sin fondo propio: el collage va detrás, y texto y cinta encima */
 .container {
+  position: relative;
+  isolation: isolate;
+  /* Ajustes del collage de fondo */
+  --collage-opacity: 0.75;
+  --collage-blur: 4px;
+  /* Qué tanto oscurece la capa negra sobre el collage */
+  --shade-opacity: 0.7;
+  /* Cuánto alto ocupa el degradé a negro, arriba y abajo */
+  --fade-size: 30%;
   width: 100%;
   max-width: 1920px;
-  height: auto;
-  padding: 0 16px 32px 16px;
+  padding-top: var(--section-space);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+  overflow: hidden;
 }
 
-.content {
-  border-radius: 2px;
-  background-image: linear-gradient(var(--primary), var(--primary-dark));
+/* Capa negra: va después del collage (z-index igual, queda encima) y debajo del contenido */
+.shade {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-color: rgb(0 0 0 / var(--shade-opacity));
+  pointer-events: none;
+}
+
+/* Degradé: negro puro arriba y abajo que se va aclarando hacia el centro */
+.shade::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    var(--black) 0%,
+    var(--black) calc(var(--fade-size) * 0.4),
+    transparent var(--fade-size),
+    transparent calc(100% - var(--fade-size)),
+    var(--black) calc(100% - var(--fade-size) * 0.4),
+    var(--black) 100%
+  );
+}
+
+.copy {
+  position: relative;
+  z-index: 1;
   width: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 48px;
-  padding: 64px 24px;
+  gap: var(--space-xl);
+  padding-inline: var(--gutter);
 }
 
 .contentText {
   width: 100%;
+  max-width: 500px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  max-width: 500px;
+  gap: var(--space-md);
+  text-align: center;
 }
 
-.contentText > h6 {
-  font-size: 28px;
+.contentText > h2 {
+  font-size: var(--title);
   color: var(--white);
   font-weight: 800;
   line-height: 120%;
-  text-align: center;
 }
 
 .contentText > p {
-  font-size: 16px;
+  font-size: var(--text);
   color: var(--white);
   font-weight: 400;
   line-height: 150%;
-  text-align: center;
 }
 
-.content > button {
+.copy > button {
+  width: max-content;
   border: none;
-  text-decoration: none;
-  background-color: var(--white);
-  padding: 12px 24px;
-  text-transform: uppercase;
-  font-size: 16px;
-  color: var(--primary);
+  border-radius: 2px;
+  padding: var(--button-y) var(--button-x);
+  background-color: var(--primary);
+  color: var(--white);
+  font-size: var(--text);
   font-weight: 500;
   line-height: 120%;
-  border-radius: 2px;
-  width: max-content;
+  text-transform: uppercase;
 }
 
-.content > button {
-  display: none;
+/* Mobile: la cinta va abajo, de borde a borde */
+.film {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: clamp(200px, 55vw, 340px);
 }
 
-.content > button:first-of-type {
-  display: block;
-}
-
-@media screen and (min-width: 400px) {
-  .container {
-    padding: 0 32px 32px 32px;
-  }
-
-  .contentText > h6 {
-    font-size: 30px;
-  }
-}
-
-@media screen and (min-width: 500px) {
-  .contentText > h6 {
-    font-size: 32px;
-  }
-}
-
+/* Desktop: texto a la izquierda, cinta a la derecha */
 @media screen and (min-width: 1024px) {
-  .content > button:first-of-type {
-    display: none;
-  }
-
-  .content > button {
-    display: block;
-  }
-}
-
-@media screen and (min-width: 1280px) {
   .container {
-    padding: 0 64px 80px 64px;
+    padding-top: 0;
+    flex-direction: row;
+    align-items: stretch;
+  }
+
+  .copy {
+    width: 50%;
+    justify-content: center;
+    align-items: flex-start;
+    padding-block: var(--section-space);
+  }
+
+  .contentText {
+    text-align: left;
+  }
+
+  .film {
+    width: 50%;
+    height: auto;
+    min-height: 480px;
   }
 }
 
 @media screen and (min-width: 1536px) {
   .contentText {
-    max-width: 575px;
+    max-width: 640px;
   }
 
-  .contentText > h6 {
-    font-size: 36px;
+  .film {
+    min-height: 640px;
   }
 
-  .contentText > p,
-  .content > a {
-    font-size: 20px;
+  .contentText > p {
+    max-width: 600px;
   }
 }
 
-@media screen and (min-width: 1921px) {
-  .container {
-    padding: 0 0 80px 0;
+@media screen and (min-width: 2200px) {
+  .film {
+    min-height: 760px;
   }
 }

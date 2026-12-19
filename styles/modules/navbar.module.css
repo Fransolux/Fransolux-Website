@@ -1,3 +1,5 @@
+/* ---------- Navbar ---------- */
+
 .header {
   position: relative;
   width: 100%;
@@ -7,22 +9,25 @@
 
 .container {
   width: 100%;
-  padding: 16px;
+  padding: var(--gutter);
   display: flex;
   align-items: center;
   justify-content: space-between;
 }
 
+/* ---------- Menú mobile ---------- */
+
 .menuBtn {
-  width: 32px;
-  height: 32px;
+  /* 44px: zona de toque cómoda. El margen negativo evita que agrande la navbar */
+  width: 44px;
+  height: 44px;
+  margin-block: -6px;
   display: flex;
   align-items: center;
   justify-content: center;
   border: none;
   border-radius: 2px;
   background-color: var(--primary);
-  cursor: pointer;
 }
 
 .dropdown {
@@ -30,88 +35,68 @@
   top: 100%;
   left: 0;
   width: 100%;
-  margin: 0;
-  padding: 0 16px 16px;
+  padding: 0 var(--gutter) var(--space-md);
   display: flex;
   flex-direction: column;
-  list-style: none;
   background-color: var(--white);
   z-index: 101;
 }
 
 .dropdown li {
-  padding: 16px 0;
+  padding: var(--space-md) 0;
   border-bottom: 1px solid rgb(0, 0, 0, 0.25);
 }
 
 .dropdown a,
 .dropdown button {
   display: block;
-  font-size: 16px;
+  font-size: var(--text);
   font-weight: 400;
-  color: var(--black);
-  text-decoration: none;
-  cursor: pointer;
-}
-
-.dropdown li:last-child button {
-  border: none;
-  width: max-content;
-  border-radius: 2px;
-  padding: 10px 24px;
-  font-size: 16px;
-  font-weight: 500;
-  color: var(--white);
-  line-height: 120%;
-  text-transform: uppercase;
-  cursor: pointer;
-  background-color: var(--primary);
 }
 
 .dropdown button {
   width: 100%;
-  padding: 0;
-  margin: 0;
   border: none;
   background: none;
   font-family: inherit;
   text-align: left;
 }
 
-.navList {
-  display: none;
-  margin: 0;
-  padding: 0;
-  list-style: none;
+/* El último botón es el de contacto */
+.dropdown li:last-child button {
+  width: max-content;
+  border-radius: 2px;
+  padding: var(--button-y) var(--button-x);
+  background-color: var(--primary);
+  color: var(--white);
+  font-weight: 500;
+  line-height: 120%;
+  text-transform: uppercase;
 }
 
-.navList > li > button {
-  font-size: 16px;
-  font-weight: 400;
-  color: var(--black);
-  text-decoration: none;
-  cursor: pointer;
+/* ---------- Menú de escritorio ---------- */
 
-  padding: 0;
-  margin: 0;
+.navList {
+  display: none;
+}
+
+.navList > li:not(.contactItem) > button {
   border: none;
   background: none;
   font-family: inherit;
+  font-size: var(--text);
+  font-weight: 400;
 }
 
-@media screen and (min-width: 400px) {
-  .container {
-    padding: 32px;
-  }
-
-  .dropdown {
-    padding-left: 32px;
-    padding-right: 32px;
-  }
+/* El margen negativo evita que el botón haga crecer la navbar */
+.contactItem > button {
+  display: block;
+  margin-block: calc(var(--button-y) * -1);
 }
 
 @media screen and (min-width: 768px) {
-  .menuBtn {
+  .menuBtn,
+  .dropdown {
     display: none;
   }
 
@@ -119,27 +104,16 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 48px;
-  }
-
-  .dropdown {
-    display: none;
+    gap: var(--space-2xl);
   }
 }
 
 @media screen and (min-width: 1280px) {
   .container {
-    padding: 32px 64px;
+    padding-block: var(--space-xl);
   }
 
   .navList {
-    gap: 64px;
-  }
-}
-
-@media screen and (min-width: 1536px) {
-  .navList > li > a,
-  .navList > li > button {
-    font-size: 20px;
+    gap: var(--space-3xl);
   }
 }

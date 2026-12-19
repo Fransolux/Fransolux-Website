@@ -1,0 +1,139 @@
+/* ---------- Intro ---------- */
+
+.container {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  padding: var(--hero-space) var(--gutter); /* en celular el alto lo define el contenido */
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background-color: var(--black);
+}
+
+/* "CREATIVO" gigante, apenas más claro que el fondo: funciona como textura */
+.watermark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: -1;
+  font-family: var(--roboto);
+  font-size: 52vw; /* en celular: más grande = más recorte lateral */
+  font-weight: 900;
+  line-height: 0.95;
+  text-align: center;
+  letter-spacing: 0.08em;
+  padding-left: 0.08em; /* compensa el espacio que queda después de la última letra */
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+}
+
+.watermark > span {
+  display: block; /* en celular: CREA arriba, TIVO abajo */
+  color: rgb(255, 255, 255, 0.015); /* subí o bajá para más o menos contraste */
+}
+
+/* El texto se dibuja desde CSS: es solo decoración, no contenido */
+.watermark > span::before {
+  content: attr(data-text);
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+  text-align: center;
+}
+
+.content > h2 {
+  max-width: 900px;
+  font-size: var(--header);
+  font-weight: 800;
+  line-height: 110%;
+  text-wrap: balance;
+  color: var(--white);
+}
+
+.content > p {
+  max-width: 520px;
+  font-size: var(--text);
+  font-weight: 400;
+  line-height: 150%;
+  color: var(--white);
+  text-wrap: balance;
+}
+
+.cta {
+  width: max-content;
+  margin-top: var(--space-xl); /* separa el botón del bloque título + texto */
+  border: none;
+  border-radius: 2px;
+  padding: var(--button-y) var(--button-x);
+  background-color: var(--primary);
+  color: var(--white);
+  font-size: var(--text);
+  font-weight: 500;
+  line-height: 120%;
+  text-transform: uppercase;
+}
+
+@media screen and (min-width: 768px) {
+  .container {
+    min-height: 75vh; /* respaldo para navegadores sin svh */
+    min-height: 75svh;
+  }
+
+  .watermark {
+    font-size: 21vw;
+  }
+
+  .watermark > span {
+    display: inline; /* en pantallas grandes vuelve a una sola línea */
+  }
+}
+
+/* ---------- Pantallas grandes ---------- */
+
+@media screen and (min-width: 1600px) {
+  .content > h2 {
+    max-width: 1200px;
+  }
+
+  .content > p {
+    max-width: 680px;
+  }
+}
+
+@media screen and (min-width: 2200px) {
+  .content > h2 {
+    max-width: 1600px;
+  }
+
+  .content > p {
+    max-width: 880px;
+  }
+
+  .cta {
+    border-radius: 4px;
+  }
+}
+
+/* ---------- Tablet vertical: se comporta como el celular (dos líneas) ---------- */
+
+@media screen and (min-width: 768px) and (max-width: 1199px) and (orientation: portrait) {
+  .container {
+    min-height: 0;
+    padding: var(--hero-space-tablet) var(--gutter);
+  }
+
+  .watermark {
+    font-size: 42vw;
+  }
+
+  .watermark > span {
+    display: block;
+  }
+}

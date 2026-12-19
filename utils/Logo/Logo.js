@@ -1,41 +1,48 @@
-import React from "react";
-
-import styles from "@/utils/Logo/logo.module.css";
-
 import Link from "next/link";
+import styles from "@/utils/Logo/logo.module.css";
+import { scrollToTop } from "@/utils/Helpers";
 
+// Isotipo: lo comparten la versión mobile y la completa
+const ISOTYPE_PATH =
+  "M65.93,97.93C65.93,80.269 80.269,65.93 97.93,65.93L926.07,65.93C943.731,65.93 958.07,80.269 958.07,97.93L958.07,926.07C958.07,943.731 943.731,958.07 926.07,958.07L97.93,958.07C80.269,958.07 65.93,943.731 65.93,926.07L65.93,97.93ZM428.362,846.552L595.638,679.276L762.914,846.552L846.552,762.916L679.276,595.637L846.552,428.362L428.362,428.362L428.362,512L595.638,512L595.638,595.638L428.362,595.638L428.362,846.552ZM623.517,344.724L177.448,177.448L344.724,623.517L344.724,344.724L623.517,344.724Z";
+
+/** `accent` pinta el isotipo y `primary` el texto. */
 function Logo({ accent, primary }) {
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
-
   return (
     <div className={styles.variants}>
-      <Link href="/" className={styles.mobileLogo} onClick={scrollToTop}>
+      <Link
+        href="/"
+        className={styles.mobileLogo}
+        onClick={scrollToTop}
+        aria-label="Fransolux, ir al inicio"
+      >
         <svg
           width="100%"
           height="100%"
           viewBox="0 0 893 893"
           xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true"
+          focusable="false"
         >
           <g transform="matrix(1,0,0,1,-65.930394,-65.930394)">
-            <path
-              d="M65.93,97.93C65.93,80.269 80.269,65.93 97.93,65.93L926.07,65.93C943.731,65.93 958.07,80.269 958.07,97.93L958.07,926.07C958.07,943.731 943.731,958.07 926.07,958.07L97.93,958.07C80.269,958.07 65.93,943.731 65.93,926.07L65.93,97.93ZM428.362,846.552L595.638,679.276L762.914,846.552L846.552,762.916L679.276,595.637L846.552,428.362L428.362,428.362L428.362,512L595.638,512L595.638,595.638L428.362,595.638L428.362,846.552ZM623.517,344.724L177.448,177.448L344.724,623.517L344.724,344.724L623.517,344.724Z"
-              fill={accent}
-            />
+            <path d={ISOTYPE_PATH} fill={accent} />
           </g>
         </svg>
       </Link>
 
-      <Link href="/" className={styles.desktopLogo} onClick={scrollToTop}>
+      <Link
+        href="/"
+        className={styles.desktopLogo}
+        onClick={scrollToTop}
+        aria-label="Fransolux, ir al inicio"
+      >
         <svg
           width="100%"
           height="100%"
           viewBox="0 0 798 172"
-          version="1.1"
           xmlns="http://www.w3.org/2000/svg"
-          xmlnsXlink="http://www.w3.org/1999/xlink"
-          xmlSpace="preserve"
+          aria-hidden="true"
+          focusable="false"
           style={{
             fillRule: "evenodd",
             clipRule: "evenodd",
@@ -53,10 +60,7 @@ function Logo({ accent, primary }) {
             />
 
             <g transform="matrix(0.19209,0,0,0.19209,128.370794,171.649903)">
-              <path
-                d="M65.93,97.93C65.93,80.269 80.269,65.93 97.93,65.93L926.07,65.93C943.731,65.93 958.07,80.269 958.07,97.93L958.07,926.07C958.07,943.731 943.731,958.07 926.07,958.07L97.93,958.07C80.269,958.07 65.93,943.731 65.93,926.07L65.93,97.93ZM428.362,846.552L595.638,679.276L762.914,846.552L846.552,762.916L679.276,595.637L846.552,428.362L428.362,428.362L428.362,512L595.638,512L595.638,595.638L428.362,595.638L428.362,846.552ZM623.517,344.724L177.448,177.448L344.724,623.517L344.724,344.724L623.517,344.724Z"
-                fill={accent}
-              />
+              <path d={ISOTYPE_PATH} fill={accent} />
             </g>
           </g>
         </svg>

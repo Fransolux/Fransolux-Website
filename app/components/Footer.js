@@ -1,15 +1,12 @@
 "use client";
 
-import React from "react";
-
-import Link from "next/link";
-import Logo from "@/utils/Logo/Logo";
 import { useState } from "react";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
-
 import styles from "@/styles/modules/footer.module.css";
 import ContactPopUp from "@/utils/ContactPopUp/ContactPopUp";
 import { scrollToSection } from "@/utils/Helpers";
+import Logo from "@/utils/Logo/Logo";
 
 function Footer() {
   const pathname = usePathname();
@@ -17,76 +14,89 @@ function Footer() {
 
   const isProjectsIndex = pathname === "/proyectos";
   const isProjectDetail = pathname.startsWith("/proyectos/");
-
-  const scrollFunction = (param) => {
-    scrollToSection(param);
-  };
+  const isInProjects = isProjectsIndex || isProjectDetail;
 
   return (
     <>
       <footer className={styles.container} id="footer">
         <div className={styles.top}>
-          <Logo accent={"var(--white)"} primary={"var(--white)"} />
+          <Logo accent="var(--white)" primary="var(--white)" />
 
-          <ul className={styles.links}>
-            {(isProjectsIndex || isProjectDetail) && (
-              <li>
-                <Link href="/">Inicio</Link>
-              </li>
-            )}
-
-            {!isProjectsIndex && (
-              <li>
-                <Link href="/proyectos">Trabajos</Link>
-              </li>
-            )}
-
-            {!isProjectsIndex && !isProjectDetail && (
-              <>
+          {/* Los links cambian según la página */}
+          <nav aria-label="Pie de página">
+            <ul className={styles.links}>
+              {isInProjects && (
                 <li>
-                  <button
-                    type="button"
-                    onClick={() => scrollFunction("servicios")}
-                  >
-                    Servicios
-                  </button>
+                  <Link href="/">Inicio</Link>
                 </li>
+              )}
 
-                <li>
-                  <button
-                    type="button"
-                    onClick={() => scrollFunction("sobre-mi")}
-                  >
-                    Sobre mi
-                  </button>
-                </li>
-              </>
-            )}
+              {!isInProjects && (
+                <>
+                  <li>
+                    <button
+                      type="button"
+                      onClick={() => scrollToSection("trabajo-destacado")}
+                    >
+                      Trabajos
+                    </button>
+                  </li>
 
-            <li className={styles.contactLink}>
-              <span
-                className="secondary-cta"
-                type="button"
-                onClick={() => setPopupOpen(true)}
-              >
-                Contactame
-              </span>
-            </li>
-          </ul>
+                  <li>
+                    <button
+                      type="button"
+                      onClick={() => scrollToSection("servicios")}
+                    >
+                      Servicios
+                    </button>
+                  </li>
+
+                  <li>
+                    <button
+                      type="button"
+                      onClick={() => scrollToSection("sobre-mi")}
+                    >
+                      Sobre mí
+                    </button>
+                  </li>
+                </>
+              )}
+
+              <li className={styles.contactLink}>
+                <button
+                  type="button"
+                  className="secondary-cta"
+                  onClick={() => setPopupOpen(true)}
+                >
+                  Contactame
+                </button>
+              </li>
+            </ul>
+          </nav>
         </div>
 
         <div className={styles.bottom}>
           <div className={styles.contact}>
-            <a href="https://www.tiktok.com/@fransolux" target="_blank">
+            <a
+              href="https://www.tiktok.com/@fransolux"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               TikTok
             </a>
-            <a href="https://www.instagram.com/fransolux/" target="_blank">
+            <a
+              href="https://www.instagram.com/fransolux/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               Instagram
             </a>
-            <p>fransolux@gmail.com</p>
+            <a href="mailto:fransolux@gmail.com">fransolux@gmail.com</a>
           </div>
 
-          <span>© 2026 Fransolux</span>
+          <span suppressHydrationWarning>
+            © {new Date().getFullYear()} Fransolux
+          </span>
         </div>
       </footer>
       <ContactPopUp isOpen={popupOpen} onClose={() => setPopupOpen(false)} />

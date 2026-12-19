@@ -1,0 +1,46 @@
+.wrapper {
+  margin: 0;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px; /* zona de toque cómoda en celular */
+  padding: 0;
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  font-family: var(--roboto);
+  font-size: var(--text);
+  font-weight: 600;
+  color: var(--black);
+}
+
+.panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.4s ease;
+}
+
+.open {
+  grid-template-rows: 1fr;
+}
+
+.inner {
+  overflow: hidden;
+}
+
+.text {
+  width: 100%;
+  max-width: 95ch;
+  padding-top: var(--space-md);
+  line-height: 1.6;
+  font-size: var(--text);
+}
+
+.text p + p {
+  margin-top: var(--space-sm);
+}

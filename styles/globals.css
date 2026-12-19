@@ -1,20 +1,131 @@
+/* =========================================================
+   Estilos globales: variables, reset y botones compartidos
+   ========================================================= */
+
 * {
   padding: 0;
   margin: 0;
   box-sizing: border-box;
 }
 
+/* ---------- Variables (base: mobile desde 350px) ---------- */
+
 :root {
   /* Colores */
-  --primary: #054ee0;
-  --primary-dark: #052a75;
+  --primary: #0062eb;
+  --primary-dark: #004cb8;
   --white: #f2f2f2;
   --gray: #363d49;
   --black: #101319;
 
   /* Tipografía */
   --roboto: var(--font-roboto);
+
+  /* Tamaños de texto */
+  --header: 32px; /* título principal del hero */
+  --title: 24px; /* títulos de sección */
+  --text: 16px; /* párrafos, links y botones */
+  --mini: 12px; /* epígrafes y etiquetas */
+
+  /* Secciones */
+  --section-space: 32px; /* padding vertical */
+  --gutter: 16px; /* padding lateral */
+  --content-gap: 24px; /* entre el título y el contenido */
+  --hero-space: 112px;
+  --hero-space-tablet: 180px;
+
+  /* Espaciado interno */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+  --space-3xl: 64px;
+
+  /* Botones */
+  --button-y: 8px;
+  --button-x: 16px;
 }
+
+/* ---------- Variables por tamaño de pantalla ---------- */
+
+@media screen and (min-width: 400px) {
+  :root {
+    --gutter: 32px;
+  }
+}
+
+@media screen and (min-width: 500px) {
+  :root {
+    --header: 40px;
+    --title: 32px;
+    --content-gap: 32px;
+  }
+}
+
+@media screen and (min-width: 768px) {
+  :root {
+    --header: 56px;
+    --section-space: 64px;
+  }
+}
+
+@media screen and (min-width: 1024px) {
+  :root {
+    --header: 64px;
+    --section-space: 80px;
+  }
+}
+
+@media screen and (min-width: 1280px) {
+  :root {
+    --header: 76px;
+    --gutter: 64px;
+  }
+}
+
+@media screen and (min-width: 1536px) {
+  :root {
+    --header: 96px;
+    --title: 48px;
+    --text: 24px;
+    --mini: 16px;
+    --content-gap: 40px;
+
+    --space-xs: 8px;
+    --space-sm: 12px;
+    --space-md: 24px;
+    --space-lg: 32px;
+    --space-xl: 40px;
+    --space-2xl: 64px;
+    --space-3xl: 80px;
+
+    --button-y: 16px;
+    --button-x: 32px;
+  }
+}
+
+@media screen and (min-width: 2200px) {
+  :root {
+    --header: 132px;
+    --section-space: 112px;
+    --content-gap: 48px;
+    --hero-space: 160px;
+
+    --space-sm: 16px;
+    --space-md: 32px;
+    --space-lg: 40px;
+    --space-xl: 48px;
+    --space-2xl: 80px;
+    --space-3xl: 96px;
+
+    --button-y: 20px;
+    --button-x: 40px;
+  }
+}
+
+/* ---------- Elementos base ---------- */
 
 html {
   scroll-behavior: smooth;
@@ -25,21 +136,12 @@ main {
   width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 0;
   align-items: center;
-  justify-content: flex-start;
   background-color: var(--white);
 }
 
 ul {
-  margin: 0;
-  padding: 0;
   list-style: none;
-}
-
-li {
-  margin: 0;
-  padding: 0;
 }
 
 button {
@@ -62,12 +164,59 @@ button {
   color: var(--black);
 }
 
+a,
+p {
+  font-size: var(--text);
+}
+
+/* ---------- Accesibilidad ---------- */
+
+/* "Saltar al contenido": solo se ve al recibir foco con el teclado */
+.skip-link {
+  position: absolute;
+  top: var(--space-sm);
+  left: var(--space-sm);
+  z-index: 2000;
+  padding: var(--button-y) var(--button-x);
+  border-radius: 2px;
+  background-color: var(--primary);
+  color: var(--white);
+  font-weight: 500;
+  transform: translateY(-300%);
+}
+
+.skip-link:focus-visible {
+  transform: none;
+}
+
+/* El <main> recibe foco al saltar; no hace falta marcarlo */
+main:focus {
+  outline: none;
+}
+
+/* Quien pidió menos movimiento: sin scroll suave ni animaciones */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---------- Botones compartidos ---------- */
+
 .primary-cta,
 .secondary-cta {
   border: none;
   border-radius: 2px;
-  padding: 10px 24px;
-  font-size: 16px;
+  padding: var(--button-y) var(--button-x);
+  font-size: var(--text);
   font-weight: 500;
   color: var(--white);
   line-height: 120%;
@@ -81,13 +230,4 @@ button {
 
 .secondary-cta {
   background-color: var(--gray);
-}
-
-@media screen and (min-width: 1536px) {
-  a,
-  p,
-  .primary-cta,
-  .secondary-cta {
-    font-size: 20px;
-  }
 }
